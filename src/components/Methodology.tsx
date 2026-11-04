@@ -2,27 +2,27 @@ const steps = [
   [
     '01',
     'Image input',
-    'Source image is registered and prepared for controlled processing.',
+    'Wound image is uploaded through the WoundScope interface.',
   ],
   [
     '02',
     'Preprocessing',
-    'Image is standardized for consistent analysis.',
+    'Image is resized to 224 × 224 pixels and prepared for model input.',
   ],
   [
     '03',
     'Feature extraction',
-    'Visual descriptors are translated into feature vectors.',
+    'DenseNet169 extracts important visual features from the image.',
   ],
   [
     '04',
     'Model inference',
-    'The classifier evaluates evidence against six categories.',
+    'The trained model classifies the image into six wound categories.',
   ],
   [
     '05',
     'Confidence report',
-    'A ranked, reviewable classification is generated.',
+    'The predicted wound class and confidence score are displayed in the UI.',
   ],
 ]
 

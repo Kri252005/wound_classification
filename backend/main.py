@@ -6,9 +6,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.config import ALLOWED_ORIGINS
-from backend.services.model_service import ModelUnavailableError, model_service
-from backend.services.preprocessing import decode_upload
+if __package__:
+    from .config import ALLOWED_ORIGINS
+    from .services.model_service import ModelUnavailableError, model_service
+    from .services.preprocessing import decode_upload
+else:
+    from config import ALLOWED_ORIGINS
+    from services.model_service import ModelUnavailableError, model_service
+    from services.preprocessing import decode_upload
 
 
 @asynccontextmanager

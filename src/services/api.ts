@@ -1,11 +1,9 @@
-const API_URL = 'http://localhost:8000'
-
 export async function classifyImage(file: File) {
   const formData = new FormData()
 
   formData.append('file', file)
 
-  const response = await fetch(`${API_URL}/predict`, {
+  const response = await fetch('/api/predict', {
     method: 'POST',
     body: formData,
   })

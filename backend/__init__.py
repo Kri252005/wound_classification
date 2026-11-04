@@ -1,0 +1,1 @@
+"""WoundScope API backend package."""

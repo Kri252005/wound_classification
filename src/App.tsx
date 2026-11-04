@@ -29,7 +29,7 @@ function App() {
 
         <small>
           © 2026 WOUNDSCOPE<br />
-          MACHINE LEARNING RESEARCH PROJECT
+          RESEARCH PROJECT
         </small>
       </footer>
     </main>

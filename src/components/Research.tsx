@@ -1,8 +1,8 @@
 const metrics = [
-  ['92.4%', 'Accuracy'],
-  ['0.94', 'ROC-AUC'],
-  ['91.8%', 'Precision'],
-  ['90.7%', 'Recall'],
+  ['84.09%', 'Accuracy'],
+  ['0.96', 'ROC-AUC'],
+  ['0.89%', 'Precision'],
+  ['0.82%', 'Recall'],
 ]
 
 function Research() {
@@ -18,7 +18,7 @@ function Research() {
         </div>
 
         <span className="analysis-id">
-          VALIDATION SET · N=1,280
+          
         </span>
       </div>
 

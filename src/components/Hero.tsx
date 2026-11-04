@@ -40,7 +40,7 @@ function Hero() {
     <>
       <section className="hero" id="overview">
         <div className="hero-copy">
-          <p className="eyebrow"><i /> FORENSIC ML SYSTEM · v1.0</p>
+          <p className="eyebrow"><i /> FORENSIC SYSTEM </p>
 
           <h1>
             Evidence, <em>examined.</em>
@@ -107,7 +107,7 @@ function Hero() {
         <div>
           <FileScan />
           <span>
-            <small>MACHINE LEARNING PIPELINE</small>
+            <small>PIPELINE</small>
             Image → Feature extraction → Classification → Prediction
           </span>
         </div>

@@ -13,18 +13,20 @@ They are deliberately not part of the frontend or this repository's public API. 
 ## Run
 
 ```powershell
-cd backend
+# Run these commands from the project root
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn backend.main:app --reload --port 8000
+python -m pip install -r backend\requirements.txt
+python -m uvicorn backend.main:app --reload --port 8000
 ```
 
-Run from the project root instead if `backend.main` cannot be imported:
+If your terminal is already in the `backend` directory, start it with:
 
 ```powershell
-py -m uvicorn backend.main:app --reload --port 8000
+python -m uvicorn main:app --reload --port 8000
 ```
+
+The Vite development server proxies `/api/predict` to this service on port 8000.
 
 `GET /health` reports whether model startup succeeded. `POST /predict` expects a `file` multipart field with JPG/JPEG/PNG image data.
 
