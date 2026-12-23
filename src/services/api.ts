@@ -4,7 +4,10 @@ export async function classifyImage(file: File) {
 
   formData.append('file', file)
 
-  const response = await fetch(`${apiBase}/predict`, {
+  // In local development, Vite proxies /api/* to the FastAPI server.
+  // In production, VITE_API_URL can point directly at the deployed API.
+  const endpoint = apiBase ? `${apiBase}/predict` : '/api/predict'
+  const response = await fetch(endpoint, {
     method: 'POST',
     body: formData,
   })
