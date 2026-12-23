@@ -965,6 +965,15 @@ h2 em {
   background: #cfd2c9;
 }
 
+.score-note {
+  margin: 8px 0 0;
+
+  color: #858980;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
 /* =========================
    CONFIDENCE BARS
 ========================= */

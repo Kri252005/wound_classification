@@ -1,6 +1,7 @@
 import { ScanLine } from 'lucide-react'
 import ConfidenceBars from './ConfidenceBars'
 import type { PredictionResponse } from '../types/prediction'
+import { formatProbability } from '../utils/formatProbability'
 
 const CONFIDENCE_THRESHOLD = 0.70
 
@@ -44,16 +45,16 @@ function ResultPanel({ result, status }: ResultPanelProps) {
 
             {result.prediction.confidence < CONFIDENCE_THRESHOLD && (
               <p className="classification-warning">
-                Confidence is below the acceptance threshold. This image does
-                not meet the system's criteria for the six wound classes.
+                The model score is below the acceptance threshold. This image
+                does not meet the system's criteria for the six wound classes.
               </p>
             )}
 
             <div className="confidence-line">
-              <span>CONFIDENCE SCORE</span>
+              <span>TOP CLASS MODEL SCORE</span>
 
               <b>
-                {(result.prediction.confidence * 100).toFixed(1)}%
+                {formatProbability(result.prediction.confidence)}
               </b>
 
               <i>
@@ -64,6 +65,10 @@ function ResultPanel({ result, status }: ResultPanelProps) {
                 />
               </i>
             </div>
+            <p className="score-note">
+              Uncalibrated model output; it is not test accuracy or a verified
+              chance that this prediction is correct.
+            </p>
           </div>
 
           <ConfidenceBars

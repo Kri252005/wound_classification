@@ -1,0 +1,8 @@
+split_pair,dhash_distance,left,right
+train-val,2,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Abrasions\abrasions (43).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\val\Abrasions\abrasions (81).jpg
+train-val,3,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Stab_wound\stab_wound (4).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\val\Stab_wound\stab_wound (16).jpg
+train-test,0,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Bruises\bruises (25).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\test\Bruises\bruises (29).jpg
+train-test,0,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Bruises\bruises (83).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\test\Bruises\bruises (27).jpg
+train-test,0,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Bruises\bruises (86).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\test\Bruises\bruises (29).jpg
+train-test,0,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Cut\cut (34).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\test\Cut\cut (19).jpg
+train-test,0,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\train\Stab_wound\stab_wound (22).jpg,C:\Users\kri20\Downloads\wound_final\Wound_dataset_split\test\Stab_wound\stab_wound (14).jpg

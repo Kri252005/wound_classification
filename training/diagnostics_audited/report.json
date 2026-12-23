@@ -1,0 +1,1696 @@
+{
+  "model_dir": "C:\\projects\\wound_classification\\backend\\m_model",
+  "detector_dir": "C:\\projects\\wound_classification\\backend\\model",
+  "dataset_root": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split",
+  "class_order": [
+    "Abrasions",
+    "Bruises",
+    "Burns",
+    "Cut",
+    "Laceration",
+    "Stab_wound"
+  ],
+  "split_overlap_audit": {
+    "method": "SHA-256 exact match plus 64-bit difference hash Hamming distance <= 3",
+    "note": "Perceptual-hash matches are candidates; manually inspect before labeling as leakage.",
+    "pairs": [
+      {
+        "split_pair": "train-val",
+        "exact_duplicate_count": 0,
+        "exact_duplicates": [],
+        "dhash_distance_le_3_candidate_count": 2,
+        "near_duplicate_candidates": [
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Abrasions\\abrasions (43).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\val\\Abrasions\\abrasions (81).jpg",
+            "dhash_distance": 2
+          },
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Stab_wound\\stab_wound (4).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\val\\Stab_wound\\stab_wound (16).jpg",
+            "dhash_distance": 3
+          }
+        ]
+      },
+      {
+        "split_pair": "train-test",
+        "exact_duplicate_count": 0,
+        "exact_duplicates": [],
+        "dhash_distance_le_3_candidate_count": 5,
+        "near_duplicate_candidates": [
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Bruises\\bruises (25).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Bruises\\bruises (29).jpg",
+            "dhash_distance": 0
+          },
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Bruises\\bruises (83).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Bruises\\bruises (27).jpg",
+            "dhash_distance": 0
+          },
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Bruises\\bruises (86).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Bruises\\bruises (29).jpg",
+            "dhash_distance": 0
+          },
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Cut\\cut (34).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Cut\\cut (19).jpg",
+            "dhash_distance": 0
+          },
+          {
+            "left": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\train\\Stab_wound\\stab_wound (22).jpg",
+            "right": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Stab_wound\\stab_wound (14).jpg",
+            "dhash_distance": 0
+          }
+        ]
+      },
+      {
+        "split_pair": "val-test",
+        "exact_duplicate_count": 0,
+        "exact_duplicates": [],
+        "dhash_distance_le_3_candidate_count": 0,
+        "near_duplicate_candidates": []
+      }
+    ]
+  },
+  "model_input_shape": [
+    null,
+    224,
+    224,
+    3
+  ],
+  "model_output_shape": [
+    null,
+    6
+  ],
+  "loaded_head": [
+    {
+      "name": "GAP",
+      "type": "GlobalAveragePooling2D",
+      "units": null,
+      "activation": null,
+      "output_shape": [
+        null,
+        1664
+      ]
+    },
+    {
+      "name": "Dense128",
+      "type": "Dense",
+      "units": 128,
+      "activation": "relu",
+      "output_shape": [
+        null,
+        128
+      ]
+    },
+    {
+      "name": "BatchNorm",
+      "type": "BatchNormalization",
+      "units": null,
+      "activation": null,
+      "output_shape": [
+        null,
+        128
+      ]
+    },
+    {
+      "name": "Dropout",
+      "type": "Dropout",
+      "units": null,
+      "activation": null,
+      "output_shape": [
+        null,
+        128
+      ]
+    },
+    {
+      "name": "Softmax",
+      "type": "Dense",
+      "units": 6,
+      "activation": "softmax",
+      "output_shape": [
+        null,
+        6
+      ]
+    }
+  ],
+  "pasted_head_expected": [
+    "GlobalAveragePooling2D",
+    "BatchNormalization(1664)",
+    "Dense(128,relu)",
+    "Dropout(0.3)",
+    "Dense(6,softmax)"
+  ],
+  "temperature": 1.9640252021920197,
+  "temperature_fit_count": 18,
+  "threshold_selection_count": 20,
+  "temperature_fit_subset": "validation only",
+  "threshold_selection_subset": "separate validation subset only",
+  "selected_threshold": null,
+  "stage1_detector_threshold": 0.5,
+  "preprocessing_comparison": {
+    "method": "TensorFlow bilinear directory-loader resize vs backend Pillow bilinear resize",
+    "test_mean_pixel_absolute_difference_0_to_255": 1.683898855339397,
+    "validation_mean_pixel_absolute_difference_0_to_255": 1.6692227893754055,
+    "test_top1_predictions_changed": 1,
+    "test_mean_absolute_top1_score_difference": 0.0478146212410957,
+    "test_maximum_absolute_top1_score_difference": 0.25822935216426596
+  },
+  "test_stage1_detector": {
+    "images": 44,
+    "passed_to_classifier": 42,
+    "rejected_as_not_wound": 2,
+    "rejected_paths": [
+      "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Burns\\burns (31).jpg",
+      "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Laceration\\laseration (9).jpg"
+    ],
+    "note": "These test examples are all wound classes; this measures pass rate, not detector specificity."
+  },
+  "test_two_stage_end_to_end": {
+    "accuracy_counting_detector_rejections_as_errors": 0.7954545454545454,
+    "correct_count": 35,
+    "sample_count": 44,
+    "stage2_coverage": 0.9545454545454546,
+    "confusion_matrix_columns": [
+      "Abrasions",
+      "Bruises",
+      "Burns",
+      "Cut",
+      "Laceration",
+      "Stab_wound",
+      "Not a Wound / rejected"
+    ],
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        11,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        5,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ]
+    ]
+  },
+  "test_stage2_metrics_conditioned_on_detector_pass": {
+    "sample_count": 42
+  },
+  "ece_bins": 15,
+  "train_original": {
+    "accuracy": 0.9968553459119497,
+    "ece": 0.0304113348610238,
+    "brier_multiclass_sum": 0.014889121229687306,
+    "nll": 0.038086908208107055,
+    "mean_confidence_correct": 0.970529878716848,
+    "mean_confidence_incorrect": 0.32877603904647,
+    "median_confidence_correct": 0.9980537950435218,
+    "median_confidence_incorrect": 0.32877603904647,
+    "confusion_matrix": [
+      [
+        68,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        97,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        46,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "per_class": {
+      "Abrasions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 68
+      },
+      "Bruises": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 97
+      },
+      "Burns": {
+        "precision": 1.0,
+        "recall": 0.9787234042553191,
+        "f1": 0.989247311827957,
+        "support": 47
+      },
+      "Cut": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 40
+      },
+      "Laceration": {
+        "precision": 0.9795918367346939,
+        "recall": 1.0,
+        "f1": 0.9896907216494846,
+        "support": 48
+      },
+      "Stab_wound": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18
+      }
+    },
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 1,
+        "mean_confidence": 0.32877603904647,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 3,
+        "mean_confidence": 0.5146224955144344,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 2,
+        "mean_confidence": 0.5491824571394249,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 2,
+        "mean_confidence": 0.626647655447212,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 2,
+        "mean_confidence": 0.6830414199603503,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 8,
+        "mean_confidence": 0.7569714228493033,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 4,
+        "mean_confidence": 0.8363168687949251,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 12,
+        "mean_confidence": 0.9044031915306756,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 284,
+        "mean_confidence": 0.9934594501593711,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "validation_original": {
+    "accuracy": 0.8421052631578947,
+    "ece": 0.15646337306725233,
+    "brier_multiclass_sum": 0.258781676121849,
+    "nll": 0.6551259214337919,
+    "mean_confidence_correct": 0.9308225571615449,
+    "mean_confidence_incorrect": 0.7860613598596994,
+    "median_confidence_correct": 0.9937113414697432,
+    "median_confidence_incorrect": 0.9127128161834681,
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "per_class": {
+      "Abrasions": {
+        "precision": 0.8571428571428571,
+        "recall": 0.75,
+        "f1": 0.7999999999999999,
+        "support": 8
+      },
+      "Bruises": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12
+      },
+      "Burns": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "support": 5
+      },
+      "Cut": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8000000000000002,
+        "support": 5
+      },
+      "Laceration": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 6
+      },
+      "Stab_wound": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      }
+    },
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 1,
+        "mean_confidence": 0.3794086753535554,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 1,
+        "mean_confidence": 0.5239081599809464,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 1,
+        "mean_confidence": 0.5446592900870941,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 1,
+        "mean_confidence": 0.6256990814805174,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 1,
+        "mean_confidence": 0.6888311254262697,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 2,
+        "mean_confidence": 0.768717188573214,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 3,
+        "mean_confidence": 0.847108375325496,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 1,
+        "mean_confidence": 0.9026681618518612,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 27,
+        "mean_confidence": 0.9910650367046101,
+        "accuracy": 0.8888888888888888
+      }
+    ]
+  },
+  "test_original": {
+    "accuracy": 0.8333333333333334,
+    "ece": 0.15998707363176856,
+    "brier_multiclass_sum": 0.27687546555623893,
+    "nll": 0.5327112342682527,
+    "mean_confidence_correct": 0.8933866973049461,
+    "mean_confidence_incorrect": 0.7504238247144023,
+    "median_confidence_correct": 0.9874316594347573,
+    "median_confidence_incorrect": 0.734370449401354,
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        11,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    ],
+    "per_class": {
+      "Abrasions": {
+        "precision": 0.7,
+        "recall": 0.7777777777777778,
+        "f1": 0.7368421052631577,
+        "support": 9
+      },
+      "Bruises": {
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "f1": 0.8799999999999999,
+        "support": 13
+      },
+      "Burns": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Cut": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "support": 5
+      },
+      "Laceration": {
+        "precision": 0.625,
+        "recall": 0.8333333333333334,
+        "f1": 0.7142857142857143,
+        "support": 6
+      },
+      "Stab_wound": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 3
+      }
+    },
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 1,
+        "mean_confidence": 0.3569190040013437,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 1,
+        "mean_confidence": 0.46509880317929025,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 3,
+        "mean_confidence": 0.5110542628977894,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 2,
+        "mean_confidence": 0.5762919887335418,
+        "accuracy": 0.5
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 1,
+        "mean_confidence": 0.6080694675906457,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 1,
+        "mean_confidence": 0.7292617320424892,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 1,
+        "mean_confidence": 0.734370449401354,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 2,
+        "mean_confidence": 0.8466627889135883,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 4,
+        "mean_confidence": 0.8870868646072199,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 26,
+        "mean_confidence": 0.9884754584631653,
+        "accuracy": 0.8846153846153846
+      }
+    ]
+  },
+  "test_temperature_scaled": {
+    "accuracy": 0.8333333333333334,
+    "ece": 0.21176713598395802,
+    "brier_multiclass_sum": 0.2829926157387172,
+    "nll": 0.5435564966651181,
+    "mean_confidence_correct": 0.7678751670504048,
+    "mean_confidence_incorrect": 0.5835951014512923,
+    "median_confidence_correct": 0.8392557029579855,
+    "median_confidence_incorrect": 0.533100396235235,
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        11,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    ],
+    "per_class": {
+      "Abrasions": {
+        "precision": 0.7,
+        "recall": 0.7777777777777778,
+        "f1": 0.7368421052631577,
+        "support": 9
+      },
+      "Bruises": {
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "f1": 0.8799999999999999,
+        "support": 13
+      },
+      "Burns": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Cut": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "support": 5
+      },
+      "Laceration": {
+        "precision": 0.625,
+        "recall": 0.8333333333333334,
+        "f1": 0.7142857142857143,
+        "support": 6
+      },
+      "Stab_wound": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 3
+      }
+    },
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 1,
+        "mean_confidence": 0.28171921342215234,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 4,
+        "mean_confidence": 0.35595633949956335,
+        "accuracy": 0.5
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 3,
+        "mean_confidence": 0.4438421717208443,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 1,
+        "mean_confidence": 0.533100396235235,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 3,
+        "mean_confidence": 0.5855208911307775,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 4,
+        "mean_confidence": 0.6359188771946205,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 1,
+        "mean_confidence": 0.7219080355595902,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 3,
+        "mean_confidence": 0.7616463333050453,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 5,
+        "mean_confidence": 0.8344999404659799,
+        "accuracy": 0.6
+      },
+      {
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 6,
+        "mean_confidence": 0.8833101780886269,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 11,
+        "mean_confidence": 0.964652644145258,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "test_training_loader_preprocessing_original": {
+    "accuracy": 0.8409090909090909,
+    "ece": 0.17520120796424632,
+    "brier_multiclass_sum": 0.2787003429060748,
+    "nll": 0.6167343179429502,
+    "mean_confidence_correct": 0.8921432432104229,
+    "mean_confidence_incorrect": 0.7878239488699423,
+    "median_confidence_correct": 0.9863701008447502,
+    "median_confidence_incorrect": 0.9259200194414032,
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        11,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    ],
+    "per_class": {
+      "Abrasions": {
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "f1": 0.7777777777777778,
+        "support": 9
+      },
+      "Bruises": {
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "f1": 0.8799999999999999,
+        "support": 13
+      },
+      "Burns": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.923076923076923,
+        "support": 7
+      },
+      "Cut": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889,
+        "support": 5
+      },
+      "Laceration": {
+        "precision": 0.6363636363636364,
+        "recall": 1.0,
+        "f1": 0.7777777777777778,
+        "support": 7
+      },
+      "Stab_wound": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 3
+      }
+    },
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.06666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.06666666666666667,
+        "upper": 0.13333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.13333333333333333,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.26666666666666666,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.26666666666666666,
+        "upper": 0.3333333333333333,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.3333333333333333,
+        "upper": 0.4,
+        "count": 2,
+        "mean_confidence": 0.3720775805185682,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.4666666666666667,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.4666666666666667,
+        "upper": 0.5333333333333333,
+        "count": 3,
+        "mean_confidence": 0.5090409706925213,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "lower": 0.5333333333333333,
+        "upper": 0.6,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.6666666666666666,
+        "count": 1,
+        "mean_confidence": 0.6455562353879515,
+        "accuracy": 0.0
+      },
+      {
+        "lower": 0.6666666666666666,
+        "upper": 0.7333333333333333,
+        "count": 2,
+        "mean_confidence": 0.7082031376369606,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.7333333333333333,
+        "upper": 0.8,
+        "count": 4,
+        "mean_confidence": 0.7607516549973011,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.8666666666666667,
+        "count": 2,
+        "mean_confidence": 0.8520195944619715,
+        "accuracy": 1.0
+      },
+      {
+        "lower": 0.8666666666666667,
+        "upper": 0.9333333333333333,
+        "count": 3,
+        "mean_confidence": 0.9170336051003746,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "lower": 0.9333333333333333,
+        "upper": 1.0,
+        "count": 27,
+        "mean_confidence": 0.9886177938105334,
+        "accuracy": 0.8888888888888888
+      }
+    ]
+  },
+  "validation_policy_threshold_curve": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.85,
+      "accepted_count": 17,
+      "accepted_accuracy": 0.9411764705882353,
+      "accepted_error_rate": 0.058823529411764705,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.75,
+      "accepted_count": 15,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.6,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.6,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.45,
+      "accepted_count": 9,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.25,
+      "accepted_count": 5,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.05,
+      "accepted_count": 1,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    }
+  ],
+  "validation_policy_threshold_curve_original_scores": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.95,
+      "accepted_count": 19,
+      "accepted_accuracy": 0.9473684210526315,
+      "accepted_error_rate": 0.05263157894736842,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9,
+      "accepted_count": 18,
+      "accepted_accuracy": 0.9444444444444444,
+      "accepted_error_rate": 0.05555555555555555,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.9,
+      "accepted_count": 18,
+      "accepted_accuracy": 0.9444444444444444,
+      "accepted_error_rate": 0.05555555555555555,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.85,
+      "accepted_count": 17,
+      "accepted_accuracy": 0.9411764705882353,
+      "accepted_error_rate": 0.058823529411764705,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.7,
+      "accepted_count": 14,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.6,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.5,
+      "accepted_count": 10,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    }
+  ],
+  "validation_policy_threshold_curve_temperature_scaled": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.85,
+      "accepted_count": 17,
+      "accepted_accuracy": 0.9411764705882353,
+      "accepted_error_rate": 0.058823529411764705,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.75,
+      "accepted_count": 15,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.6,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.6,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.45,
+      "accepted_count": 9,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.25,
+      "accepted_count": 5,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.05,
+      "accepted_count": 1,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    }
+  ],
+  "test_threshold_report_only_original_scores": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.9090909090909091,
+      "accepted_count": 40,
+      "accepted_accuracy": 0.825,
+      "accepted_error_rate": 0.175,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.7954545454545454,
+      "accepted_count": 35,
+      "accepted_accuracy": 0.8857142857142857,
+      "accepted_error_rate": 0.11428571428571428,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.7727272727272727,
+      "accepted_count": 34,
+      "accepted_accuracy": 0.8823529411764706,
+      "accepted_error_rate": 0.11764705882352941,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.7272727272727273,
+      "accepted_count": 32,
+      "accepted_accuracy": 0.90625,
+      "accepted_error_rate": 0.09375,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.6136363636363636,
+      "accepted_count": 27,
+      "accepted_accuracy": 0.8888888888888888,
+      "accepted_error_rate": 0.1111111111111111,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.5909090909090909,
+      "accepted_count": 26,
+      "accepted_accuracy": 0.8846153846153846,
+      "accepted_error_rate": 0.11538461538461539,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.36363636363636365,
+      "accepted_count": 16,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    }
+  ],
+  "test_threshold_report_only": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.7727272727272727,
+      "accepted_count": 34,
+      "accepted_accuracy": 0.8823529411764706,
+      "accepted_error_rate": 0.11764705882352941,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.6818181818181818,
+      "accepted_count": 30,
+      "accepted_accuracy": 0.9,
+      "accepted_error_rate": 0.1,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.5909090909090909,
+      "accepted_count": 26,
+      "accepted_accuracy": 0.8846153846153846,
+      "accepted_error_rate": 0.11538461538461539,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.5,
+      "accepted_count": 22,
+      "accepted_accuracy": 0.9090909090909091,
+      "accepted_error_rate": 0.09090909090909091,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.2727272727272727,
+      "accepted_count": 12,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.20454545454545456,
+      "accepted_count": 9,
+      "accepted_accuracy": 1.0,
+      "accepted_error_rate": 0.0,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.0,
+      "accepted_count": 0,
+      "accepted_accuracy": null,
+      "accepted_error_rate": null,
+      "unknown_count": 0,
+      "accepted_unknown_count": 0,
+      "unknown_rejection_rate": null
+    }
+  ],
+  "high_confidence_test_errors_original_score_at_least_threshold": [
+    {
+      "path": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Bruises\\bruises (111).jpg",
+      "true_class": "Bruises",
+      "predicted_class": "Abrasions",
+      "original_confidence": 0.9863074501675827,
+      "confidence_after_temperature": 0.8484925374848964,
+      "detector_wound_score": 0.9995854496955872,
+      "top_two": [
+        {
+          "class": "Abrasions",
+          "probability": 0.8484925374848964
+        },
+        {
+          "class": "Bruises",
+          "probability": 0.0796138043335325
+        }
+      ],
+      "copied_to": "training\\diagnostics_audited\\high_confidence_test_errors\\0000_Bruises_as_Abrasions_bruises (111).jpg"
+    },
+    {
+      "path": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Stab_wound\\stab_wound (5).jpg",
+      "true_class": "Stab_wound",
+      "predicted_class": "Laceration",
+      "original_confidence": 0.9673390968145428,
+      "confidence_after_temperature": 0.8225460814097691,
+      "detector_wound_score": 0.9995008707046509,
+      "top_two": [
+        {
+          "class": "Laceration",
+          "probability": 0.8225460814097691
+        },
+        {
+          "class": "Stab_wound",
+          "probability": 0.14258921727155355
+        }
+      ],
+      "copied_to": "training\\diagnostics_audited\\high_confidence_test_errors\\0001_Stab_wound_as_Laceration_stab_wound (5).jpg"
+    },
+    {
+      "path": "C:\\Users\\kri20\\Downloads\\wound_final\\Wound_dataset_split\\test\\Cut\\cut (43).jpg",
+      "true_class": "Cut",
+      "predicted_class": "Abrasions",
+      "original_confidence": 0.9503939458932074,
+      "confidence_after_temperature": 0.7219080355595902,
+      "detector_wound_score": 0.9984208345413208,
+      "top_two": [
+        {
+          "class": "Abrasions",
+          "probability": 0.7219080355595902
+        },
+        {
+          "class": "Cut",
+          "probability": 0.12013095107206953
+        }
+      ],
+      "copied_to": "training\\diagnostics_audited\\high_confidence_test_errors\\0002_Cut_as_Abrasions_cut (43).jpg"
+    }
+  ],
+  "definitions": {
+    "ece": "15-bin default-weighted absolute gap between bin accuracy and mean top-class confidence",
+    "brier_multiclass_sum": "mean across images of sum_k (p_k - one_hot_k)^2; range 0 to 2",
+    "nll": "mean negative log probability assigned to the true class",
+    "accuracy": "top-1 accuracy; temperature scaling cannot change argmax, so it should remain unchanged"
+  }
+}

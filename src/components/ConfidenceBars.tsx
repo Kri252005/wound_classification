@@ -1,4 +1,5 @@
 import type { Probability } from '../types/prediction'
+import { formatProbability } from '../utils/formatProbability'
 
 type ConfidenceBarsProps = {
   items: Probability[]
@@ -30,7 +31,7 @@ function ConfidenceBars({
             />
           </div>
 
-          <b>{(item.probability * 100).toFixed(1)}%</b>
+          <b>{formatProbability(item.probability)}</b>
         </div>
       ))}
     </div>
